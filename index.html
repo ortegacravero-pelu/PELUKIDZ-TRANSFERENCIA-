@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos de transferencia | PELUKIDZ</title>
+  <style>
+    :root{
+      --morado:#8b5cf6; --turquesa:#22c7c7; --verde:#8bd450; --amarillo:#ffd95a;
+      --texto:#253042; --fondo:#fff8fb; --card:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--texto);
+      background: radial-gradient(circle at top left, #e6fbff 0, transparent 32%),
+                  radial-gradient(circle at bottom right, #fff2b8 0, transparent 35%),
+                  var(--fondo);
+      min-height:100vh; padding:22px;
+      display:flex; justify-content:center; align-items:center;
+    }
+    .card{
+      width:100%; max-width:470px; background:var(--card); border-radius:28px;
+      padding:26px 20px; box-shadow:0 12px 35px rgba(0,0,0,.12);
+      border:4px solid #ffffff;
+    }
+    .logo{
+      text-align:center; font-size:38px; font-weight:900; letter-spacing:1px;
+      color:var(--morado); margin:0;
+    }
+    .logo span{color:var(--turquesa)}
+    .sub{text-align:center; margin:6px 0 18px; font-size:16px}
+    .title{
+      background:linear-gradient(90deg,var(--verde),var(--turquesa),var(--morado));
+      color:white; padding:14px; border-radius:18px; text-align:center; font-size:21px;
+      font-weight:800; margin-bottom:18px;
+    }
+    .item{
+      background:#f7fbff; border:2px solid #edf2ff; border-radius:18px;
+      padding:13px; margin:11px 0;
+    }
+    .label{font-size:13px; color:#667085; margin-bottom:4px; font-weight:bold}
+    .value{font-size:19px; font-weight:800; word-break:break-word}
+    button{
+      width:100%; border:0; border-radius:14px; padding:12px;
+      background:var(--amarillo); font-size:16px; font-weight:800; margin-top:10px;
+      cursor:pointer;
+    }
+    button:active{transform:scale(.99)}
+    .copyAll{background:var(--morado); color:white; margin-top:18px}
+    .note{text-align:center; font-size:13px; color:#667085; margin-top:16px; line-height:1.4}
+    .ok{display:none; text-align:center; color:#14943b; font-weight:bold; margin-top:10px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1 class="logo">PELU<span>KIDZ</span></h1>
+    <p class="sub">Peluquería infantil</p>
+
+    <div class="title">💳 Datos para transferencia</div>
+
+    <section class="item">
+      <div class="label">Nombre</div>
+      <div class="value" id="nombre">PELUQUERIA PELUKIDZ SpA</div>
+      <button onclick="copiar('nombre')">Copiar nombre</button>
+    </section>
+
+    <section class="item">
+      <div class="label">RUT</div>
+      <div class="value" id="rut">77.992.771-7</div>
+      <button onclick="copiar('rut')">Copiar RUT</button>
+    </section>
+
+    <section class="item">
+      <div class="label">Banco</div>
+      <div class="value" id="banco">Banco de Chile</div>
+      <button onclick="copiar('banco')">Copiar banco</button>
+    </section>
+
+    <section class="item">
+      <div class="label">Tipo de cuenta</div>
+      <div class="value" id="tipo">Cuenta Vista</div>
+      <button onclick="copiar('tipo')">Copiar tipo de cuenta</button>
+    </section>
+
+    <section class="item">
+      <div class="label">Número de cuenta</div>
+      <div class="value" id="cuenta">00-127-07242-81</div>
+      <button onclick="copiar('cuenta')">Copiar número de cuenta</button>
+    </section>
+
+    <section class="item">
+      <div class="label">Correo</div>
+      <div class="value" id="correo">pelukidztemuco@gmail.com</div>
+      <button onclick="copiar('correo')">Copiar correo</button>
+    </section>
+
+    <button class="copyAll" onclick="copiarTodo()">Copiar todos los datos</button>
+    <div class="ok" id="ok">✅ Copiado</div>
+
+    <p class="note">Escanea este QR, copia los datos y realiza la transferencia desde tu banco.</p>
+  </main>
+
+  <script>
+    function texto(id){ return document.getElementById(id).innerText; }
+    async function copiar(id){
+      await navigator.clipboard.writeText(texto(id));
+      aviso();
+    }
+    async function copiarTodo(){
+      const datos =
+`PELUQUERIA PELUKIDZ SpA
+RUT: 77.992.771-7
+Banco: Banco de Chile
+Tipo de cuenta: Cuenta Vista
+N° Cuenta: 00-127-07242-81
+Correo: pelukidztemuco@gmail.com`;
+      await navigator.clipboard.writeText(datos);
+      aviso();
+    }
+    function aviso(){
+      const ok=document.getElementById('ok');
+      ok.style.display='block';
+      setTimeout(()=>ok.style.display='none',1500);
+    }
+  </script>
+</body>
+</html>
